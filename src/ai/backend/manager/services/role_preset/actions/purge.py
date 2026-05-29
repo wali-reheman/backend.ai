@@ -1,21 +1,19 @@
 from dataclasses import dataclass
 from typing import override
 
+from ai.backend.common.identifier.role_preset import RolePresetID
 from ai.backend.manager.actions.action import BaseActionResult
 from ai.backend.manager.actions.types import ActionOperationType
-from ai.backend.manager.data.role_preset.types import RolePresetData
-from ai.backend.manager.models.rbac_models.role_preset.row import RolePresetRow
-from ai.backend.manager.repositories.base import BatchPurger
 from ai.backend.manager.services.role_preset.actions.base import RolePresetAction
 
 
 @dataclass
-class BulkPurgeRolePresetsAction(RolePresetAction):
-    batch_purger: BatchPurger[RolePresetRow]
+class PurgeRolePresetAction(RolePresetAction):
+    preset_id: RolePresetID
 
     @override
     def entity_id(self) -> str | None:
-        return None
+        return str(self.preset_id)
 
     @override
     @classmethod
@@ -24,8 +22,8 @@ class BulkPurgeRolePresetsAction(RolePresetAction):
 
 
 @dataclass
-class BulkPurgeRolePresetsActionResult(BaseActionResult):
-    presets: list[RolePresetData]
+class PurgeRolePresetActionResult(BaseActionResult):
+    success: bool
 
     @override
     def entity_id(self) -> str | None:
