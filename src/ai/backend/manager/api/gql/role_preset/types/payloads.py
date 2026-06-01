@@ -108,7 +108,7 @@ class BulkRestoreRolePresetsPayloadGQL:
     name="BulkPurgeRolePresetsPayload",
 )
 class BulkPurgeRolePresetsPayloadGQL:
-    purged_count: int = gql_field(description="Number of role presets that were purged.")
+    items: list[RolePresetGQL] = gql_field(description="Role presets that were purged.")
     failed: list[BulkRolePresetFailureInfoGQL] = gql_field(
         description="Role preset IDs that failed to purge."
     )

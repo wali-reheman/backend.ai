@@ -60,7 +60,7 @@ class BulkAddRolePermissionPresetFailureInfo(BaseResponseModel):
 class BulkAddRolePermissionPresetsPayload(BaseResponseModel):
     """Payload for bulk-adding permission entries to a role preset."""
 
-    permissions: list[RolePermissionPresetNode] = Field(
+    items: list[RolePermissionPresetNode] = Field(
         default_factory=list,
         description="Permission entries that were added.",
     )

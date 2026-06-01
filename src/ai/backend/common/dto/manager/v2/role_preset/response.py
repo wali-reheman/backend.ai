@@ -108,10 +108,14 @@ class BulkPurgeRolePresetsPayload(BaseResponseModel):
     """Payload for bulk-hard-deleting role presets.
 
     Purge is validated per row (each isolated by a savepoint) so individual presets
-    may fail independently; the success count and per-row failures are reported separately.
+    may fail independently; successes and failures are reported separately. The
+    returned items are snapshots of the rows as they existed just before purge.
     """
 
-    purged_count: int = Field(description="Number of role presets that were purged.")
+    items: list[RolePresetNode] = Field(
+        default_factory=list,
+        description="Role presets that were purged.",
+    )
     failed: list[BulkRolePresetFailureInfo] = Field(
         default_factory=list,
         description="Role preset IDs that failed to purge.",

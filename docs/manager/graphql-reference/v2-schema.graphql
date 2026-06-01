@@ -1316,7 +1316,7 @@ Added in UNRELEASED. Payload returned after bulk-adding permission entries to a 
 """
 type BulkAddRolePermissionPresetsPayload {
   """Permission entries that were added."""
-  permissions: [RolePermissionPreset!]!
+  items: [RolePermissionPreset!]!
 
   """Permission entries that failed to be added (e.g., duplicates)."""
   failed: [BulkAddRolePermissionPresetFailureInfo!]!
@@ -1465,8 +1465,8 @@ input BulkPurgeRolePresetsInput {
 Added in UNRELEASED. Payload returned after bulk-hard-deleting role presets.
 """
 type BulkPurgeRolePresetsPayload {
-  """Number of role presets that were purged."""
-  purgedCount: Int!
+  """Role presets that were purged."""
+  items: [RolePreset!]!
 
   """Role preset IDs that failed to purge."""
   failed: [BulkRolePresetFailureInfo!]!

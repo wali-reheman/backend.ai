@@ -208,7 +208,7 @@ class BulkAddRolePermissionPresetFailureInfoGQL:
     name="BulkAddRolePermissionPresetsPayload",
 )
 class BulkAddRolePermissionPresetsPayloadGQL:
-    permissions: list[RolePermissionPresetGQL] = gql_field(
+    items: list[RolePermissionPresetGQL] = gql_field(
         description="Permission entries that were added."
     )
     failed: list[BulkAddRolePermissionPresetFailureInfoGQL] = gql_field(
